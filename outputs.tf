@@ -10,10 +10,9 @@ output "container_url" {
 
 output "redis_container_id" {
   description = "ID do container redis"
-  value = docker_container.redis_server.id
+  value       = docker_container.redis_server.id
 }
 
 output "redis_port" {
-  description = "Porta externa redis"
-  value = "http://localhost:${var.redis_external_port}"
+  value = docker_container.redis_server.ports[0].external
 }

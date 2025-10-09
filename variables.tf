@@ -12,12 +12,12 @@ variable "external_port" {
 
 variable "redis_container_name" {
   description = "nome do container do redis"
-  type = string
-  default = "aula-terraform-redis"
+  type        = string
+  default     = "aula-terraform-redis"
 }
 
 variable "redis_external_port" {
   description = "porta externa do redis"
-  type = number
-  default = 6379 
+  type        = number
+  default     = 6379
 }

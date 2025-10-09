@@ -9,19 +9,21 @@ terraform {
 
 provider "docker" {}
 
-resource "docker_image" "nginx" {
-  name = "nginx:aula-terraform"
-  build {
-    context    = path.root
-    dockerfile = "Dockerfile"
+resource "docker_container" "nginx_server" {
+  name  = var.container_name
+  image = "nginx:latest"
+  ports {
+    internal = 80
+    external = var.external_port
   }
 }
 
 resource "docker_container" "redis_server" {
-  name = "redis:alpine"
-  build {
-    context    = path.root
-    dockerfile = "Dockerfile"
+  name  = var.redis_container_name
+  image = "redis:alpine"
+
+  ports {
+    internal = 6379
+    external = var.redis_external_port
   }
 }
-
